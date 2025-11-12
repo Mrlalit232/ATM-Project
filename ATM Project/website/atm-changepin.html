@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change PIN - XYZ Bank</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .changepin-container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 2px solid #7c3aed;
+    }
+    .changepin-container h1 {
+      text-align: center;
+      color: #7c3aed;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #7c3aed;
+    }
+    .error-message {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .success-message {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn {
+      padding: 12px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: white;
+    }
+    .btn-change {
+      background: #7c3aed;
+    }
+    .btn-change:hover {
+      background: #6d28d9;
+      transform: translateY(-2px);
+    }
+    .btn-back {
+      background: #6b7280;
+    }
+    .btn-back:hover {
+      background: #4b5563;
+      transform: translateY(-2px);
+    }
+    .info-box {
+      background: #f3e8ff;
+      border: 1px solid #e9d5ff;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: #581c87;
+    }
+  </style>
+</head>
+<body>
+  <div class="changepin-container">
+    <h1>🔒 Change PIN</h1>
+    
+    <div class="info-box">
+      📋 PIN must be exactly 4 digits
+    </div>
+
+    <div class="error-message" id="errorMsg"></div>
+    <div class="success-message" id="successMsg"></div>
+
+    <form id="changePinForm">
+      <div class="form-group">
+        <label for="oldPin">Current PIN:</label>
+        <input type="password" id="oldPin" placeholder="••••" maxlength="4" required>
+      </div>
+
+      <div class="form-group">
+        <label for="newPin">New PIN:</label>
+        <input type="password" id="newPin" placeholder="••••" maxlength="4" required>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPin">Confirm New PIN:</label>
+        <input type="password" id="confirmPin" placeholder="••••" maxlength="4" required>
+      </div>
+
+      <div class="button-group">
+        <button type="submit" class="btn btn-change">✓ Change PIN</button>
+        <button type="button" class="btn btn-back" onclick="window.location.href='atm-menu.html'">← Back</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="atm-system.js"></script>
+  <script>
+    // Check if logged in
+    if (!atm.isLoggedIn()) {
+      window.location.href = 'atm-login.html';
+    }
+
+    document.getElementById('changePinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const oldPin = document.getElementById('oldPin').value;
+      const newPin = document.getElementById('newPin').value;
+      const confirmPin = document.getElementById('confirmPin').value;
+      const errorMsg = document.getElementById('errorMsg');
+      const successMsg = document.getElementById('successMsg');
+
+      // Clear messages
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+
+      // Validate
+      if (!oldPin || !newPin || !confirmPin) {
+        errorMsg.textContent = 'Please fill all fields!';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      if (newPin.length !== 4 || !/^\d+$/.test(newPin)) {
+        errorMsg.textContent = 'New PIN must be exactly 4 digits!';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // Process PIN change
+      const result = atm.changePin(oldPin, newPin, confirmPin);
+
+      if (result.success) {
+        successMsg.textContent = result.message + ' Your new PIN is: ' + newPin;
+        successMsg.style.display = 'block';
+        document.getElementById('changePinForm').reset();
+
+        setTimeout(() => {
+          atm.logout();
+          window.location.href = 'atm-login.html';
+        }, 2000);
+      } else {
+        errorMsg.textContent = result.message;
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

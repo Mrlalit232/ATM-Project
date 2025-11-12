@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check Balance - XYZ Bank</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .balance-container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 2px solid #1e40af;
+    }
+    .balance-container h1 {
+      text-align: center;
+      color: #1e40af;
+      margin-bottom: 20px;
+    }
+    .balance-box {
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .balance-label {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+    .balance-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .account-num {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn {
+      padding: 12px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: white;
+      font-size: 0.95rem;
+    }
+    .btn-back {
+      background: #6b7280;
+      grid-column: span 2;
+    }
+    .btn-back:hover {
+      background: #4b5563;
+      transform: translateY(-2px);
+    }
+    .info-message {
+      background: #e0f2fe;
+      border: 1px solid #0ea5e9;
+      color: #0c4a6e;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="balance-container">
+    <h1>💳 Check Balance</h1>
+    
+    <div class="info-message">
+      Your current account balance:
+    </div>
+
+    <div class="balance-box">
+      <div class="balance-label">Account Balance</div>
+      <div class="balance-amount" id="balanceAmount">₹0.00</div>
+      <div class="account-num">Account: <span id="accountNum">1001</span></div>
+    </div>
+
+    <div class="button-group">
+      <button class="btn btn-back" onclick="window.location.href='atm-menu.html'">
+        ← Back to Menu
+      </button>
+    </div>
+  </div>
+
+  <script src="atm-system.js"></script>
+  <script>
+    // Check if logged in
+    if (!atm.isLoggedIn()) {
+      window.location.href = 'atm-login.html';
+    }
+
+    // Display balance
+    const balance = atm.getBalance();
+    document.getElementById('balanceAmount').textContent = '₹' + balance.toFixed(2);
+    document.getElementById('accountNum').textContent = atm.getCurrentAccount();
+  </script>
+</body>
+</html>

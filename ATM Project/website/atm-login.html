@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATM Login - XYZ Bank</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .login-container {
+      max-width: 400px;
+      margin: 100px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 2px solid #1e40af;
+    }
+    .login-container h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 30px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #1e40af;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: #1e40af;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .login-btn:hover {
+      background: #1e3a8a;
+      transform: translateY(-2px);
+    }
+    .error-message {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .success-message {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .demo-info {
+      background: #e0f2fe;
+      border: 1px solid #0ea5e9;
+      color: #0c4a6e;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h1>🏦 XYZ Bank ATM</h1>
+    
+    <div class="error-message" id="errorMsg"></div>
+    <div class="success-message" id="successMsg"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="accountNo">Account Number:</label>
+        <input type="text" id="accountNo" placeholder="Enter account number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="pin">PIN (4 digits):</label>
+        <input type="password" id="pin" placeholder="Enter 4-digit PIN" maxlength="4" required>
+      </div>
+
+      <button type="submit" class="login-btn">🔑 Login</button>
+    </form>
+
+    <div class="demo-info">
+      <strong>Demo Account:</strong><br>
+      Account: <code>1001</code><br>
+      PIN: <code>1234</code>
+    </div>
+  </div>
+
+  <script src="atm-system.js"></script>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const accountNo = document.getElementById('accountNo').value;
+      const pin = document.getElementById('pin').value;
+      const errorMsg = document.getElementById('errorMsg');
+      const successMsg = document.getElementById('successMsg');
+
+      // Clear messages
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+
+      // Validate
+      if (!accountNo || !pin) {
+        errorMsg.textContent = 'Please enter both account number and PIN!';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // Try login
+      const result = atm.login(accountNo, pin);
+      
+      if (result.success) {
+        successMsg.textContent = result.message;
+        successMsg.style.display = 'block';
+        setTimeout(() => {
+          window.location.href = 'atm-menu.html';
+        }, 1000);
+      } else {
+        errorMsg.textContent = result.message;
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATM Menu - XYZ Bank</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .menu-container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      border: 2px solid #0f766e;
+    }
+    .menu-container h1 {
+      text-align: center;
+      color: #1e40af;
+      margin-bottom: 10px;
+    }
+    .account-info {
+      background: #e0f2fe;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+      font-weight: 600;
+      color: #0c4a6e;
+    }
+    .menu-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .menu-btn {
+      padding: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+      color: white;
+    }
+    .menu-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+    .btn-balance {
+      background: #1e40af;
+    }
+    .btn-balance:hover {
+      background: #1e3a8a;
+    }
+    .btn-deposit {
+      background: #16a34a;
+    }
+    .btn-deposit:hover {
+      background: #15803d;
+    }
+    .btn-withdraw {
+      background: #dc2626;
+    }
+    .btn-withdraw:hover {
+      background: #b91c1c;
+    }
+    .btn-changepin {
+      background: #7c3aed;
+    }
+    .btn-changepin:hover {
+      background: #6d28d9;
+    }
+    .btn-logout {
+      background: #6b7280;
+    }
+    .btn-logout:hover {
+      background: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="menu-container">
+    <h1>🏦 XYZ Bank ATM</h1>
+    <h2 style="text-align: center; font-size: 1.3rem; color: #0f172a;">Main Menu</h2>
+    
+    <div class="account-info" id="accountInfo">
+      Account: 1001
+    </div>
+
+    <div class="menu-buttons">
+      <button class="menu-btn btn-balance" onclick="window.location.href='atm-balance.html'">
+        💳 Check Balance
+      </button>
+      <button class="menu-btn btn-deposit" onclick="window.location.href='atm-deposit.html'">
+        💵 Deposit Money
+      </button>
+      <button class="menu-btn btn-withdraw" onclick="window.location.href='atm-withdraw.html'">
+        💸 Withdraw Money
+      </button>
+      <button class="menu-btn btn-changepin" onclick="window.location.href='atm-changepin.html'">
+        🔒 Change PIN
+      </button>
+      <button class="menu-btn btn-logout" onclick="logout()">
+        🚪 Logout
+      </button>
+    </div>
+  </div>
+
+  <script src="atm-system.js"></script>
+  <script>
+    // Check if logged in
+    if (!atm.isLoggedIn()) {
+      window.location.href = 'atm-login.html';
+    }
+
+    // Display current account
+    document.getElementById('accountInfo').textContent = `Account: ${atm.getCurrentAccount()}`;
+
+    function logout() {
+      atm.logout();
+      window.location.href = 'atm-login.html';
+    }
+  </script>
+</body>
+</html>
